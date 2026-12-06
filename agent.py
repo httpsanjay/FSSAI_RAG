@@ -9,17 +9,16 @@ from prompts import (
     RAG_WORKFLOW_INSTRUCTIONS,
 )
 
-# 1. Initialize the model
 llm = ChatOllama(
     model="llama3.1",
     base_url="http://127.0.0.1:11434",
     temperature=0,
 )
 
-# 2. Register the retrieval tool
+
 tools = [search_documentation]
 
-# 3. Configure the chunk analyst
+
 chunk_analyst = {
     "name": "chunk-analyst",
     "description": (
@@ -30,7 +29,6 @@ chunk_analyst = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-# 4. Configure the main agent's instructions
 MAX_CONCURRENT_ANALYSTS = 3
 
 delegation_prompt = SUBAGENT_DELEGATION_INSTRUCTIONS.replace(
@@ -54,7 +52,7 @@ IMPORTANT IMPLEMENTATION DETAILS:
 - Base the final answer on retrieved documentation and analyst reports.
 """
 
-# 5. Create the Deep Agent
+
 agent = create_deep_agent(
     model=llm,
     tools=tools,
@@ -62,7 +60,7 @@ agent = create_deep_agent(
     subagents=[chunk_analyst],
 )
 
-# 6. Run the agent
+
 def run_agent():
 
     print("\n================================")

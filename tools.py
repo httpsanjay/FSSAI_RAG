@@ -1,6 +1,4 @@
-
 from langchain.tools import tool
-
 from vector_db import vector_store
 
 
@@ -16,10 +14,7 @@ def search_documentation(query: str) -> str:
     """
 
     # Search Pinecone
-    retrieved_docs = vector_store.similarity_search(
-        query,
-        k=8
-    )
+    retrieved_docs = vector_store.similarity_search(query,k=8)
 
     if not retrieved_docs:
         return "No relevant FSSAI documentation found."
@@ -27,17 +22,8 @@ def search_documentation(query: str) -> str:
     results = []
 
     for i, doc in enumerate(retrieved_docs, start=1):
-
         source = doc.metadata.get("source", "Unknown")
-
-        result = f"""
-        Document {i}
-        Source: {source}
-
-        Content:
-        {doc.page_content}
-        """
-
+        result = f" Document {i} Source: {source} Content: {doc.page_content}"
         results.append(result)
 
     return "\n\n".join(results)
