@@ -6,3 +6,5 @@ langchain-ollama
 langchain-pinecone
 pinecone
 python-dotenv
+rank-bm25
+sentence-transformers

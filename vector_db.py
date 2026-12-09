@@ -1,47 +1,17 @@
-
-import os
-
-from dotenv import load_dotenv
-from pinecone import Pinecone, ServerlessSpec
-
 from langchain_ollama import OllamaEmbeddings
-from langchain_pinecone import PineconeVectorStore
+from langchain_chroma import Chroma
+
+DB_PATH = "./chroma_langchain_db"
+COLLECTION_NAME = "fssai_rag"
+
+embeddings = OllamaEmbeddings(model="nomic-embed-text")
 
 
-load_dotenv()
-
-embeddings = OllamaEmbeddings(
-    model="nomic-embed-text",
-    base_url="http://127.0.0.1:11434"
-)
-
-api_key = os.getenv("PINECONE_API_KEY")
-
-if not api_key:
-    raise ValueError("PINECONE_API_KEY missing from .env")
-
-pc = Pinecone(api_key=api_key)
-
-
-
-index_name = "developer-quickstart-py"
-
-dimension = len(embeddings.embed_query("test"))
-
-
-if not pc.has_index(index_name):
-
-    pc.create_index(
-        name=index_name,
-        dimension=dimension,
-        metric="cosine",
-        spec=ServerlessSpec(
-            cloud="aws",
-            region="us-east-1"
-        )
+def create_vector_store():
+    return Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=embeddings,
+        persist_directory=DB_PATH
     )
 
-
-index = pc.Index(index_name)
-vector_store = PineconeVectorStore(embedding=embeddings,index=index)
-print("Pinecone vector store initialized successfully.")
+vector_store = create_vector_store()

@@ -94,6 +94,7 @@ Create a `.env` file in the project root:
 
 ```env
 PINECONE_API_KEY=your_pinecone_api_key
+OPENAI_API_KEY=your_openai_api_key
 ```
 
 Make sure your Pinecone index name and embedding dimension match the settings in `vector_db.py`. If you change the embedding model, re-index your documents.
@@ -105,7 +106,7 @@ Make sure your Pinecone index name and embedding dimension match the settings in
 3. Start the assistant:
 
 ```bash
-python agent.py
+python main.py
 ```
 
 Type `exit` or `quit` to stop.

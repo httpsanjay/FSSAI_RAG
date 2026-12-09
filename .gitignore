@@ -30,3 +30,5 @@ test_retrival.py
 
 fssai_docs/
 fssai_md/
+
+chroma_langchain_db/
